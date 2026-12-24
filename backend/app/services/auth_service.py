@@ -76,12 +76,20 @@ def register_user(data: dict) -> tuple[User, dict, str]:
 
 
 def login_user(email: str, password: str, remember_me: bool = False, admin_only: bool = False) -> tuple[User, dict]:
-    normalized_email = email.strip().lower()
-    user = User.query.filter_by(email=normalized_email).first()
+    from sqlalchemy import func, or_
+
+    identifier = email.strip()
+    normalized = identifier.lower()
+    user = User.query.filter(
+        or_(
+            func.lower(User.email) == normalized,
+            func.lower(User.username) == normalized,
+        )
+    ).first()
     now = _utcnow_naive()
 
     if not user:
-        raise PermissionError("Invalid email or password.")
+        raise PermissionError("Invalid username/email or password.")
 
     if user.locked_until and user.locked_until > now:
         remaining = max(1, int((user.locked_until - now).total_seconds() // 60) + 1)
@@ -94,7 +102,7 @@ def login_user(email: str, password: str, remember_me: bool = False, admin_only:
             lock_mins = current_app.config.get("ACCOUNT_LOCKOUT_MINUTES", 15)
             user.locked_until = now + timedelta(minutes=lock_mins)
         db.session.commit()
-        raise PermissionError("Invalid email or password.")
+        raise PermissionError("Invalid username/email or password.")
 
     if admin_only and user.role != "admin":
         raise PermissionError("Administrator privileges required for this portal.")

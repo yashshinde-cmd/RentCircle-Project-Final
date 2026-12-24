@@ -51,6 +51,6 @@ If you prefer a dedicated always-on backend with persistent disk & MySQL:
 
 ## Demo Login Accounts
 
-- **Admin Portal (`/admin/login`):** `admin@rentcircle.edu` / `Admin@12345`
+- **Admin Portal (`/admin/login`):** Username `YS` / Password `YS28` *(also `admin@rentcircle.edu` / `Admin@12345`)*
 - **Verified Student Owner:** `maya.lin@mit.edu` / `Student@12345`
 - **Pending Verification Renter:** `alex.rivera@harvard.edu` / `Student@12345`

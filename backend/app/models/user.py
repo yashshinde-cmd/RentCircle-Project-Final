@@ -11,6 +11,7 @@ class User(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     full_name = db.Column(db.String(120), nullable=False)
+    username = db.Column(db.String(64), unique=True, nullable=True, index=True)
     email = db.Column(db.String(190), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
     phone = db.Column(db.String(30), nullable=True)
@@ -78,6 +79,7 @@ class User(db.Model):
         data = {
             "id": self.id,
             "full_name": self.full_name,
+            "username": self.username,
             "college_name": self.college_name,
             "campus_location": self.campus_location,
             "avatar_url": self.avatar_url,

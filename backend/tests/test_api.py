@@ -110,7 +110,7 @@ def test_register_login_and_refresh(client):
     assert ref_again.status_code == 401
 
 
-def test_admin_portal_access_control(client):
+def test_admin_portal_access_control(client, app):
     renter_tok = login(client, "renter@mit.edu").get_json()["data"]["access_token"]
     # Student cannot hit admin login or admin routes
     assert login(client, "renter@mit.edu", admin=True).status_code == 403
@@ -120,6 +120,26 @@ def test_admin_portal_access_control(client):
     dash = client.get("/api/dashboards/admin", headers=auth_header(admin_tok))
     assert dash.status_code == 200
     assert dash.get_json()["data"]["stats"]["total_students"] == 2
+
+    # Username login for admin (e.g. YS / YS28)
+    with app.app_context():
+        pw = bcrypt.generate_password_hash("YS28").decode("utf-8")
+        db.session.add(
+            User(
+                full_name="YS Admin",
+                username="YS",
+                email="ys@test.edu",
+                password_hash=pw,
+                college_name="RentCircle",
+                role="admin",
+                is_email_verified=True,
+                verification_status="approved",
+            )
+        )
+        db.session.commit()
+    ys_login = login(client, "YS", "YS28", admin=True)
+    assert ys_login.status_code == 200
+    assert ys_login.get_json()["data"]["user"]["username"] == "YS"
 
 
 def test_unverified_student_cannot_publish_product(client, app):

@@ -16,7 +16,7 @@ class RegisterSchema(Schema):
 
 
 class LoginSchema(Schema):
-    email = fields.Email(required=True)
+    email = fields.String(required=True, validate=validate.Length(min=2, max=190))
     password = fields.String(required=True, validate=validate.Length(min=1, max=128))
     remember_me = fields.Boolean(load_default=False)
 

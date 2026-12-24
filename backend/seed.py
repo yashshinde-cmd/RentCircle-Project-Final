@@ -24,14 +24,46 @@ def seed(target_app=None):
     with app.app_context():
         db.create_all()
 
+        pw = lambda raw: bcrypt.generate_password_hash(raw).decode("utf-8")
+
         if User.query.filter_by(email="admin@rentcircle.edu").first():
+            # Ensure requested admin username YS exists even on an already-seeded DB
+            if not User.query.filter_by(username="YS").first():
+                db.session.add(
+                    User(
+                        full_name="YS Admin",
+                        username="YS",
+                        email="ys@rentcircle.edu",
+                        password_hash=pw("YS28"),
+                        college_name="RentCircle HQ",
+                        campus_location="Cambridge, MA",
+                        student_id="ADMIN-YS",
+                        role="admin",
+                        is_email_verified=True,
+                        verification_status="approved",
+                        avatar_url="/images/avatar-alex.png",
+                    )
+                )
+                db.session.commit()
             print("Database already seeded. Skipping.")
             return
 
         now = datetime.now(timezone.utc).replace(tzinfo=None)
-        pw = lambda raw: bcrypt.generate_password_hash(raw).decode("utf-8")
 
         # --- Users ---
+        admin_ys = User(
+            full_name="YS Admin",
+            username="YS",
+            email="ys@rentcircle.edu",
+            password_hash=pw("YS28"),
+            college_name="RentCircle HQ",
+            campus_location="Cambridge, MA",
+            student_id="ADMIN-YS",
+            role="admin",
+            is_email_verified=True,
+            verification_status="approved",
+            avatar_url="/images/avatar-alex.png",
+        )
         admin = User(
             full_name="Admin Sarah",
             email="admin@rentcircle.edu",
@@ -123,7 +155,7 @@ def seed(target_app=None):
             rating_avg=4.8,
             rating_count=15,
         )
-        db.session.add_all([admin, maya, daniel, alex, priya, sofia])
+        db.session.add_all([admin_ys, admin, maya, daniel, alex, priya, sofia])
         db.session.flush()
 
         # --- Verifications ---

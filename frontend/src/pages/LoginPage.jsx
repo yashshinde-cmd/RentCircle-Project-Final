@@ -71,16 +71,16 @@ export function LoginPage({ adminMode = false }) {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-ink mb-1">
-                {adminMode ? 'Admin Email' : 'College Email'}
+                {adminMode ? 'Admin Username or Email' : 'College Email'}
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   required
-                  type="email"
+                  type={adminMode ? 'text' : 'email'}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder={adminMode ? 'admin@rentcircle.edu' : 'maya.lin@mit.edu'}
+                  placeholder={adminMode ? 'YS or admin@rentcircle.edu' : 'maya.lin@mit.edu'}
                   className="w-full pl-10 rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal"
                 />
               </div>
@@ -179,16 +179,28 @@ export function LoginPage({ adminMode = false }) {
         <div className="mt-6 pt-5 border-t border-surface-line text-xs text-ink-muted space-y-2">
           <div className="font-semibold text-ink">Demo Accounts (click to autofill):</div>
           {adminMode ? (
-            <button
-              type="button"
-              onClick={() => {
-                setEmail('admin@rentcircle.edu')
-                setPassword('Admin@12345')
-              }}
-              className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
-            >
-              admin@rentcircle.edu · Admin@12345
-            </button>
+            <div className="grid grid-cols-1 gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail('YS')
+                  setPassword('YS28')
+                }}
+                className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
+              >
+                Username: YS · Password: YS28
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail('admin@rentcircle.edu')
+                  setPassword('Admin@12345')
+                }}
+                className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
+              >
+                admin@rentcircle.edu · Admin@12345
+              </button>
+            </div>
           ) : (
             <div className="grid grid-cols-1 gap-1.5">
               <button
