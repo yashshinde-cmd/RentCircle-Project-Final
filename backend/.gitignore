@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Environment & Secrets
+.env
+*.local
+
+# Local DB / Uploads (keep seed folder structure)
+*.db
+*.sqlite
+*.sqlite3
+uploads/products/*
+uploads/verifications/*
+!uploads/products/.gitkeep
+!uploads/verifications/.gitkeep
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,685 @@
+from datetime import date, datetime, timedelta, timezone
+from app import create_app
+from app.extensions import db, bcrypt
+from app.models import (
+    User,
+    StudentVerification,
+    Category,
+    Product,
+    ProductImage,
+    ProductAvailability,
+    Booking,
+    Payment,
+    Review,
+    Notification,
+    Message,
+    Complaint,
+    AdminLog,
+    Wishlist,
+)
+
+
+def seed(target_app=None):
+    app = target_app or create_app()
+    with app.app_context():
+        db.create_all()
+
+        if User.query.filter_by(email="admin@rentcircle.edu").first():
+            print("Database already seeded. Skipping.")
+            return
+
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        pw = lambda raw: bcrypt.generate_password_hash(raw).decode("utf-8")
+
+        # --- Users ---
+        admin = User(
+            full_name="Admin Sarah",
+            email="admin@rentcircle.edu",
+            password_hash=pw("Admin@12345"),
+            phone="+1 617-555-0100",
+            college_name="RentCircle HQ",
+            campus_location="Cambridge, MA",
+            student_id="ADMIN-001",
+            role="admin",
+            is_email_verified=True,
+            verification_status="approved",
+            avatar_url="/images/avatar-maya.png",
+        )
+        maya = User(
+            full_name="Maya Lin",
+            email="maya.lin@mit.edu",
+            password_hash=pw("Student@12345"),
+            phone="+1 617-555-0142",
+            college_name="MIT Campus",
+            campus_location="North Quad · MIT Campus",
+            student_id="MIT-882104",
+            role="owner",
+            is_email_verified=True,
+            verification_status="approved",
+            avatar_url="/images/avatar-maya.png",
+            bio="CS & Design junior sharing clean tech and studio gear with fellow students.",
+            rating_avg=4.9,
+            rating_count=24,
+        )
+        daniel = User(
+            full_name="Daniel Park",
+            email="daniel.park@mit.edu",
+            password_hash=pw("Student@12345"),
+            phone="+1 617-555-0198",
+            college_name="MIT Campus",
+            campus_location="Media Lab · MIT Campus",
+            student_id="MIT-774019",
+            role="owner",
+            is_email_verified=True,
+            verification_status="approved",
+            avatar_url="/images/avatar-alex.png",
+            bio="Film & Media studies grad student renting cameras, lenses, and audio kits.",
+            rating_avg=5.0,
+            rating_count=18,
+        )
+        alex = User(
+            full_name="Alex Rivera",
+            email="alex.rivera@harvard.edu",
+            password_hash=pw("Student@12345"),
+            phone="+1 617-555-0175",
+            college_name="Harvard University",
+            campus_location="Harvard Yard · Cambridge",
+            student_id="HU-551920",
+            role="customer",
+            is_email_verified=True,
+            verification_status="pending",
+            avatar_url="/images/avatar-alex.png",
+            bio="Economics sophomore looking to rent gear for hackathons and weekend trips.",
+            rating_avg=4.8,
+            rating_count=6,
+        )
+        priya = User(
+            full_name="Priya Nair",
+            email="priya.nair@bu.edu",
+            password_hash=pw("Student@12345"),
+            phone="+1 617-555-0164",
+            college_name="Boston University",
+            campus_location="East Campus · BU",
+            student_id="BU-441029",
+            role="owner",
+            is_email_verified=True,
+            verification_status="approved",
+            avatar_url="/images/avatar-maya.png",
+            rating_avg=4.8,
+            rating_count=15,
+        )
+        sofia = User(
+            full_name="Sofia Gomez",
+            email="sofia.gomez@harvard.edu",
+            password_hash=pw("Student@12345"),
+            phone="+1 617-555-0133",
+            college_name="Harvard University",
+            campus_location="Harvard Yard · Cambridge",
+            student_id="HU-609214",
+            role="owner",
+            is_email_verified=True,
+            verification_status="approved",
+            avatar_url="/images/avatar-maya.png",
+            rating_avg=4.8,
+            rating_count=15,
+        )
+        db.session.add_all([admin, maya, daniel, alex, priya, sofia])
+        db.session.flush()
+
+        # --- Verifications ---
+        db.session.add_all([
+            StudentVerification(
+                user_id=maya.id,
+                full_name=maya.full_name,
+                college_name=maya.college_name,
+                college_email=maya.email,
+                student_id=maya.student_id,
+                document_filename="student-id-sample.png",
+                document_mime="image/png",
+                status="approved",
+                reviewed_by=admin.id,
+                reviewed_at=now - timedelta(days=12),
+                submitted_at=now - timedelta(days=13),
+            ),
+            StudentVerification(
+                user_id=alex.id,
+                full_name=alex.full_name,
+                college_name=alex.college_name,
+                college_email=alex.email,
+                student_id=alex.student_id,
+                document_filename="student-id-sample.png",
+                document_mime="image/png",
+                status="pending",
+                submitted_at=now - timedelta(hours=5),
+            ),
+        ])
+
+        # --- 10 Required Categories ---
+        cat_specs = [
+            ("Electronics", "electronics", "Monitor", 1),
+            ("Laptops", "laptops", "Laptop", 2),
+            ("Mobiles", "mobiles", "Smartphone", 3),
+            ("Cameras", "cameras", "Camera", 4),
+            ("Books", "books", "BookOpen", 5),
+            ("Engineering Equipment", "engineering-equipment", "Cpu", 6),
+            ("Calculators", "calculators", "Calculator", 7),
+            ("Gaming Accessories", "gaming-accessories", "Gamepad2", 8),
+            ("Furniture", "furniture", "Armchair", 9),
+            ("Sports Equipment", "sports-equipment", "Bike", 10),
+        ]
+        cats = {}
+        for name, slug, icon, order in cat_specs:
+            c = Category(name=name, slug=slug, icon=icon, sort_order=order, is_active=True)
+            db.session.add(c)
+            cats[slug] = c
+        db.session.flush()
+
+        # --- Products ---
+        product_specs = [
+            {
+                "owner": maya,
+                "cat": "laptops",
+                "title": 'MacBook Pro 14" M3 (16GB)',
+                "slug": "macbook-pro-14-m3-16gb",
+                "desc": "Powerful M3 chip MacBook Pro in mint condition. Ideal for ML assignments, Xcode builds, video editing, and hackathons. Comes with 70W USB-C charger and sleeve.",
+                "condition": "Like New",
+                "daily": 18,
+                "weekly": 95,
+                "deposit": 120,
+                "college": "MIT Campus",
+                "campus": "North Quad · MIT Campus",
+                "pickup": "Meet at North Quad Lobby or Student Center Desk (9 AM – 8 PM).",
+                "featured": True,
+                "status": "approved",
+                "rating": 4.9,
+                "rcount": 24,
+                "rentals": 19,
+                "views": 342,
+                "imgs": ["/images/macbook-pro-14.png", "/images/desk-stand-lamp.png"],
+                "specs": {"Chip": "Apple M3", "Memory": "16 GB Unified", "Storage": "512 GB SSD", "Battery": "98% Health"},
+                "created_ago_hours": 120,
+            },
+            {
+                "owner": daniel,
+                "cat": "cameras",
+                "title": "Sony A7 IV + 24-70mm Lens",
+                "slug": "sony-a7-iv-24-70mm-lens",
+                "desc": "Full-frame 33MP hybrid mirrorless camera with GM II zoom lens, two batteries, 128GB V60 SD card, and padded sling bag. Perfect for campus shoots & short films.",
+                "condition": "Like New",
+                "daily": 24,
+                "weekly": 130,
+                "deposit": 150,
+                "college": "MIT Campus",
+                "campus": "Media Lab · MIT Campus",
+                "pickup": "Building E14 atrium, 10 AM – 6 PM.",
+                "featured": True,
+                "status": "approved",
+                "rating": 5.0,
+                "rcount": 18,
+                "rentals": 16,
+                "views": 298,
+                "imgs": ["/images/sony-a7-iv.png"],
+                "specs": {"Sensor": "33MP Full Frame", "Lens": "24-70mm f/2.8", "Video": "4K 60fps 10-bit", "Extras": "2 Batteries + Bag"},
+                "created_ago_hours": 96,
+            },
+            {
+                "owner": sofia,
+                "cat": "electronics",
+                "title": "iPad Air M2 + Stylus Bundle",
+                "slug": "ipad-air-m2-stylus-bundle",
+                "desc": "11-inch iPad Air M2 with Apple Pencil Pro and magnetic folio case. Great for lecture notes, digital sketching, and exam prep.",
+                "condition": "Like New",
+                "daily": 11,
+                "weekly": 60,
+                "deposit": 75,
+                "college": "Harvard University",
+                "campus": "Harvard Yard · Cambridge",
+                "pickup": "Science Center Plaza café seating.",
+                "featured": True,
+                "status": "approved",
+                "rating": 4.8,
+                "rcount": 15,
+                "rentals": 14,
+                "views": 245,
+                "imgs": ["/images/ipad-air-m2.png"],
+                "specs": {"Display": "11-inch Liquid Retina", "Chip": "Apple M2", "Storage": "256 GB", "Included": "Apple Pencil Pro"},
+                "created_ago_hours": 72,
+            },
+            {
+                "owner": maya,
+                "cat": "calculators",
+                "title": "TI-84 Plus CE Graphing Calc",
+                "slug": "ti-84-plus-ce-graphing-calc",
+                "desc": "Color-screen TI-84 Plus CE approved for AP, SAT, calculus, and stats exams. Freshly charged with USB cable included.",
+                "condition": "Good",
+                "daily": 3,
+                "weekly": 15,
+                "deposit": 20,
+                "college": "MIT Campus",
+                "campus": "Barker Library · MIT Campus",
+                "pickup": "Barker Library entrance rotunda.",
+                "featured": True,
+                "status": "approved",
+                "rating": 4.9,
+                "rcount": 41,
+                "rentals": 38,
+                "views": 410,
+                "imgs": ["/images/ti84-calculator.png"],
+                "specs": {"Battery": "Rechargeable Li-ion", "Color": "Black", "Exam Approved": "Yes (SAT/ACT/AP)"},
+                "created_ago_hours": 60,
+            },
+            {
+                "owner": priya,
+                "cat": "electronics",
+                "title": "Sony WH-1000XM5 Headphones",
+                "slug": "sony-wh-1000xm5-headphones",
+                "desc": "Industry-leading active noise cancellation for deep library focus, flights, and late-night dorm study sessions. Sanitized ear cushions & hard case.",
+                "condition": "Like New",
+                "daily": 6,
+                "weekly": 32,
+                "deposit": 40,
+                "college": "Boston University",
+                "campus": "East Campus · BU",
+                "pickup": "Mugar Memorial Library lobby.",
+                "featured": False,
+                "status": "approved",
+                "rating": 4.8,
+                "rcount": 12,
+                "rentals": 11,
+                "views": 180,
+                "imgs": ["/images/sony-headphones.png"],
+                "specs": {"Battery Life": "30 Hours ANC", "Connectivity": "Bluetooth 5.2 + 3.5mm", "Case": "Hard Carrying Case"},
+                "created_ago_hours": 2,
+            },
+            {
+                "owner": daniel,
+                "cat": "books",
+                "title": "CLRS Algorithms 4th Ed.",
+                "slug": "clrs-algorithms-4th-ed",
+                "desc": "Clean hardcover copy of Introduction to Algorithms (4th Edition) plus companion Digital Design & Structural Analysis reference bundle.",
+                "condition": "Good",
+                "daily": 2,
+                "weekly": 10,
+                "deposit": 15,
+                "college": "MIT Campus",
+                "campus": "Stata Center · MIT",
+                "pickup": "Stata Center Building 32 cafe.",
+                "featured": False,
+                "status": "approved",
+                "rating": 4.9,
+                "rcount": 19,
+                "rentals": 22,
+                "views": 215,
+                "imgs": ["/images/clrs-algorithms.png"],
+                "specs": {"Edition": "4th Hardcover", "Pages": "1312", "Markings": "None / Clean"},
+                "created_ago_hours": 4,
+            },
+            {
+                "owner": sofia,
+                "cat": "electronics",
+                "title": "Anker Nebula Mini Projector",
+                "slug": "anker-nebula-mini-projector",
+                "desc": "Portable 1080p smart projector with built-in battery and Dolby Audio speakers. Ideal for dorm movie nights or club pitch presentations.",
+                "condition": "Like New",
+                "daily": 10,
+                "weekly": 55,
+                "deposit": 60,
+                "college": "MIT Campus",
+                "campus": "Simmons Hall · MIT",
+                "pickup": "Simmons Hall front desk.",
+                "featured": False,
+                "status": "approved",
+                "rating": 4.7,
+                "rcount": 9,
+                "rentals": 10,
+                "views": 165,
+                "imgs": ["/images/nebula-projector.png"],
+                "specs": {"Resolution": "1080p Full HD", "Brightness": "300 ANSI Lumens", "Battery": "2.5 Hours Playback"},
+                "created_ago_hours": 6,
+            },
+            {
+                "owner": priya,
+                "cat": "furniture",
+                "title": "Ergonomic Stand + LED Lamp",
+                "slug": "ergonomic-stand-led-lamp",
+                "desc": "Aluminum adjustable laptop riser paired with a warm-to-cool dimmable architect LED desk lamp for healthier desk posture.",
+                "condition": "Like New",
+                "daily": 4,
+                "weekly": 20,
+                "deposit": 25,
+                "college": "MIT Campus",
+                "campus": "Westgate · MIT Campus",
+                "pickup": "Westgate Apartments courtyard.",
+                "featured": False,
+                "status": "approved",
+                "rating": 4.9,
+                "rcount": 11,
+                "rentals": 9,
+                "views": 140,
+                "imgs": ["/images/desk-stand-lamp.png"],
+                "specs": {"Material": "Anodized Aluminum", "Color Temp": "2700K - 6500K", "Fits": "11\" - 17\" Laptops"},
+                "created_ago_hours": 24,
+            },
+            {
+                "owner": maya,
+                "cat": "sports-equipment",
+                "title": "Trek FX2 Commuter Bike",
+                "slug": "trek-fx2-commuter-bike",
+                "desc": "Lightweight matte teal hybrid commuter bike with hydraulic disc brakes, rear rack, front/rear lights, and heavy-duty Kryptonite U-lock.",
+                "condition": "Good",
+                "daily": 9,
+                "weekly": 48,
+                "deposit": 80,
+                "college": "MIT Campus",
+                "campus": "Student Center · MIT Campus",
+                "pickup": "Student Center Bike Rack #4.",
+                "featured": False,
+                "status": "approved",
+                "rating": 4.8,
+                "rcount": 14,
+                "rentals": 13,
+                "views": 265,
+                "imgs": ["/images/commuter-bike.jpg"],
+                "specs": {"Frame Size": "Medium (5'5\" - 5'9\")", "Gears": "18-Speed Shimano", "Lock Included": "Kryptonite U-Lock"},
+                "created_ago_hours": 48,
+            },
+            {
+                "owner": daniel,
+                "cat": "gaming-accessories",
+                "title": "DualSense Pro Controller + Dock",
+                "slug": "dualsense-pro-controller-dock",
+                "desc": "Wireless haptic controller with charging dock, low-latency USB-C cable, and PC/PS5 compatibility for dorm tournament nights.",
+                "condition": "Like New",
+                "daily": 7,
+                "weekly": 36,
+                "deposit": 45,
+                "college": "Harvard University",
+                "campus": "Harvard Yard · Cambridge",
+                "pickup": "Smith Campus Center lobby.",
+                "featured": False,
+                "status": "approved",
+                "rating": 4.9,
+                "rcount": 8,
+                "rentals": 7,
+                "views": 132,
+                "imgs": ["/images/gaming-controller.jpg"],
+                "specs": {"Compatibility": "PS5 / PC / Mac", "Dock": "Dual Fast-Charge Dock", "Battery": "12 Hours"},
+                "created_ago_hours": 18,
+            },
+            {
+                "owner": maya,
+                "cat": "engineering-equipment",
+                "title": "Oscilloscope & Logic Probe Kit",
+                "slug": "oscilloscope-logic-probe-kit",
+                "desc": "Pending admin review: Compact USB-C oscilloscope kit with dual probes, jumper leads, and protective carry case for ECE labs.",
+                "condition": "Like New",
+                "daily": 14,
+                "weekly": 70,
+                "deposit": 90,
+                "college": "MIT Campus",
+                "campus": "Building 36 · MIT Campus",
+                "pickup": "EECS Lab Commons.",
+                "featured": False,
+                "status": "pending",
+                "rating": 0.0,
+                "rcount": 0,
+                "rentals": 0,
+                "views": 12,
+                "imgs": ["/images/ti84-calculator.png"],
+                "specs": {"Bandwidth": "100 MHz", "Channels": "2 Analog + 8 Digital"},
+                "created_ago_hours": 3,
+            },
+        ]
+
+        products = {}
+        for spec in product_specs:
+            p = Product(
+                owner_id=spec["owner"].id,
+                category_id=cats[spec["cat"]].id,
+                title=spec["title"],
+                slug=spec["slug"],
+                description=spec["desc"],
+                specifications=spec["specs"],
+                condition=spec["condition"],
+                daily_price=spec["daily"],
+                weekly_price=spec["weekly"],
+                security_deposit=spec["deposit"],
+                college_name=spec["college"],
+                campus_location=spec["campus"],
+                pickup_instructions=spec["pickup"],
+                is_available=True,
+                is_featured=spec["featured"],
+                approval_status=spec["status"],
+                approved_by=admin.id if spec["status"] == "approved" else None,
+                approved_at=now - timedelta(hours=spec["created_ago_hours"]) if spec["status"] == "approved" else None,
+                rating_avg=spec["rating"],
+                rating_count=spec["rcount"],
+                rentals_count=spec["rentals"],
+                views_count=spec["views"],
+                created_at=now - timedelta(hours=spec["created_ago_hours"]),
+            )
+            db.session.add(p)
+            db.session.flush()
+            for idx, img in enumerate(spec["imgs"]):
+                db.session.add(ProductImage(product_id=p.id, image_url=img, is_primary=(idx == 0), sort_order=idx))
+            products[spec["slug"]] = p
+
+        # --- Bookings & Payments ---
+        b1 = Booking(
+            booking_code="RC-2026-9048",
+            product_id=products["macbook-pro-14-m3-16gb"].id,
+            renter_id=alex.id,
+            owner_id=maya.id,
+            start_date=date.today() - timedelta(days=10),
+            end_date=date.today() - timedelta(days=7),
+            duration_days=4,
+            daily_rate=18.00,
+            rental_subtotal=72.00,
+            service_fee=3.60,
+            security_deposit=120.00,
+            total_amount=195.60,
+            status="completed",
+            payment_status="paid",
+            pickup_location="North Quad · MIT Campus",
+            renter_name=alex.full_name,
+            renter_email=alex.email,
+            renter_phone=alex.phone,
+        )
+        b2 = Booking(
+            booking_code="RC-2026-8912",
+            product_id=products["ti-84-plus-ce-graphing-calc"].id,
+            renter_id=alex.id,
+            owner_id=maya.id,
+            start_date=date.today() + timedelta(days=1),
+            end_date=date.today() + timedelta(days=5),
+            duration_days=5,
+            daily_rate=3.00,
+            rental_subtotal=15.00,
+            service_fee=0.75,
+            security_deposit=20.00,
+            total_amount=35.75,
+            status="confirmed",
+            payment_status="paid",
+            pickup_location="Barker Library · MIT Campus",
+            renter_name=alex.full_name,
+            renter_email=alex.email,
+            renter_phone=alex.phone,
+        )
+        b3 = Booking(
+            booking_code="RC-2026-9104",
+            product_id=products["sony-a7-iv-24-70mm-lens"].id,
+            renter_id=maya.id,
+            owner_id=daniel.id,
+            start_date=date.today() + timedelta(days=3),
+            end_date=date.today() + timedelta(days=5),
+            duration_days=3,
+            daily_rate=24.00,
+            rental_subtotal=72.00,
+            service_fee=3.60,
+            security_deposit=150.00,
+            total_amount=225.60,
+            status="pending",
+            payment_status="unpaid",
+            pickup_location="Media Lab · MIT Campus",
+            renter_name=maya.full_name,
+            renter_email=maya.email,
+            renter_phone=maya.phone,
+        )
+        db.session.add_all([b1, b2, b3])
+        db.session.flush()
+
+        db.session.add(
+            ProductAvailability(
+                product_id=b2.product_id,
+                start_date=b2.start_date,
+                end_date=b2.end_date,
+                reason="booked",
+                booking_id=b2.id,
+            )
+        )
+
+        db.session.add_all([
+            Payment(
+                booking_id=b1.id,
+                user_id=alex.id,
+                gateway_order_id="rc_ord_seed_001",
+                transaction_id="TXN-SEED9048AA",
+                provider="demo_hmac",
+                payment_method="upi",
+                rental_amount=72.00,
+                deposit_amount=120.00,
+                service_fee=3.60,
+                total_amount=195.60,
+                status="succeeded",
+                is_simulated=True,
+                signature_verified=True,
+                paid_at=now - timedelta(days=11),
+            ),
+            Payment(
+                booking_id=b2.id,
+                user_id=alex.id,
+                gateway_order_id="rc_ord_seed_002",
+                transaction_id="TXN-SEED8912BB",
+                provider="demo_hmac",
+                payment_method="card",
+                rental_amount=15.00,
+                deposit_amount=20.00,
+                service_fee=0.75,
+                total_amount=35.75,
+                status="succeeded",
+                is_simulated=True,
+                signature_verified=True,
+                paid_at=now - timedelta(hours=14),
+            ),
+        ])
+
+        # --- Review ---
+        db.session.add(
+            Review(
+                booking_id=b1.id,
+                product_id=b1.product_id,
+                reviewer_id=alex.id,
+                reviewee_id=maya.id,
+                review_type="product",
+                rating=5,
+                comment="Super clean MacBook, charged at 100%, and Maya was right on time at North Quad!",
+            )
+        )
+
+        # --- Wishlist ---
+        db.session.add(Wishlist(user_id=maya.id, product_id=products["sony-a7-iv-24-70mm-lens"].id))
+        db.session.add(Wishlist(user_id=alex.id, product_id=products["macbook-pro-14-m3-16gb"].id))
+
+        # --- Messages ---
+        low, high = sorted([maya.id, alex.id])
+        conv_key = f"u{low}-u{high}-p{products['macbook-pro-14-m3-16gb'].id}"
+        db.session.add_all([
+            Message(
+                conversation_key=conv_key,
+                sender_id=alex.id,
+                receiver_id=maya.id,
+                product_id=products["macbook-pro-14-m3-16gb"].id,
+                body="Hey Maya! Is the MacBook Pro still free for pickup around 11 AM near North Quad?",
+                is_read=True,
+                created_at=now - timedelta(hours=2),
+            ),
+            Message(
+                conversation_key=conv_key,
+                sender_id=maya.id,
+                receiver_id=alex.id,
+                product_id=products["macbook-pro-14-m3-16gb"].id,
+                body="Yes! I'll bring the 70W charger and padded sleeve. Meet at the lobby coffee spot?",
+                is_read=False,
+                created_at=now - timedelta(hours=1, minutes=20),
+            ),
+        ])
+
+        # --- Notifications ---
+        db.session.add_all([
+            Notification(
+                user_id=maya.id,
+                title="Booking Paid & Confirmed",
+                message="Alex Rivera completed payment for TI-84 Plus CE Graphing Calc (RC-2026-8912).",
+                category="payment",
+                link="/dashboard",
+            ),
+            Notification(
+                user_id=maya.id,
+                title="New Review Received",
+                message="Alex Rivera left you a 5-star review on MacBook Pro 14\" M3.",
+                category="review",
+                link=f"/products/{products['macbook-pro-14-m3-16gb'].id}",
+            ),
+            Notification(
+                user_id=alex.id,
+                title="Verification Under Review",
+                message="Our campus team is reviewing your Harvard Student ID submission.",
+                category="verification",
+                link="/verification",
+            ),
+        ])
+
+        # --- Complaint ---
+        db.session.add(
+            Complaint(
+                reporter_id=alex.id,
+                product_id=products["anker-nebula-mini-projector"].id,
+                complaint_type="listing",
+                reason="Clarification on tripod mount",
+                description="Listing mentions tabletop projection; please confirm if tripod mount screw is included.",
+                status="open",
+            )
+        )
+
+        # --- Admin Logs ---
+        db.session.add_all([
+            AdminLog(
+                admin_id=admin.id,
+                action="Approved Student",
+                target_type="student_verification",
+                target_id=1,
+                target_label="Maya Lin (MIT-882104)",
+                details="Valid MIT student ID card verified.",
+                created_at=now - timedelta(hours=3),
+            ),
+            AdminLog(
+                admin_id=admin.id,
+                action="Published Product",
+                target_type="product",
+                target_id=products["sony-a7-iv-24-70mm-lens"].id,
+                target_label="Sony A7 IV + 24-70mm Lens",
+                details="Photos and specs checked.",
+                created_at=now - timedelta(hours=4),
+            ),
+        ])
+
+        db.session.commit()
+        print("RentCircle database seeded successfully!")
+        print("Demo accounts:")
+        print("  Admin:   admin@rentcircle.edu  / Admin@12345")
+        print("  Student: maya.lin@mit.edu      / Student@12345  (Verified Owner)")
+        print("  Student: alex.rivera@harvard.edu / Student@12345 (Pending Verification Renter)")
+
+
+if __name__ == "__main__":
+    seed()

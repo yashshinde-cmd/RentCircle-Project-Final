@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+  }
+  ::selection {
+    background-color: #CCFBF1;
+    color: #0F2744;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle shimmer skeleton */
+@keyframes rc-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.rc-skeleton {
+  background: linear-gradient(90deg, #EFEDF0 25%, #F8F7FA 50%, #EFEDF0 75%);
+  background-size: 800px 100%;
+  animation: rc-shimmer 1.3s infinite linear;
+}
+
+/* Gentle floating animation for hero collage */
+@keyframes rc-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+.animate-rc-float {
+  animation: rc-float 5.5s ease-in-out infinite;
+}
+
+/* Thin custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F3F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4C6CE;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9AA0AC;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rc-float,
+  .rc-skeleton {
+    animation: none;
+  }
+}

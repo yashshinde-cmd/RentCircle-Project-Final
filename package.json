@@ -1,0 +1,13 @@
+{
+  "name": "rentcircle",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "RentCircle full-stack campus rental marketplace (React + Vite + Flask)",
+  "scripts": {
+    "dev": "node start.mjs",
+    "start": "node start.mjs",
+    "build": "cd frontend && npm install && npm run build",
+    "test:backend": "node --input-type=module -e \"import { spawnSync } from 'node:child_process'; const py = process.platform === 'win32' ? 'venv\\\\Scripts\\\\python.exe' : 'venv/bin/python'; process.exit(spawnSync(py, ['-m', 'pytest', '-v'], { cwd: 'backend', stdio: 'inherit' }).status ?? 1)\""
+  }
+}
