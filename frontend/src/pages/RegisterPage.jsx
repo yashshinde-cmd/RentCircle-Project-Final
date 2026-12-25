@@ -15,7 +15,7 @@ export function RegisterPage() {
     full_name: '',
     email: '',
     phone: '',
-    college_name: 'IIT Bombay',
+    college_name: 'KBT College of Engineering, Nashik',
     student_id: '',
     password: '',
     confirmPassword: '',

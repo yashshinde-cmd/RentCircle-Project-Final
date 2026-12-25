@@ -47,7 +47,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-market mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
           <span>© 2026 RentCircle Inc. All rights reserved.</span>
-          <span>Built for verified campus communities</span>
+          <span>Develope and Design By YS</span>
         </div>
       </div>
     </footer>

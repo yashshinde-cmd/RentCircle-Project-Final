@@ -187,7 +187,7 @@ export function LoginPage({ adminMode = false }) {
               >
                 Username: YS · Password: YS28
               </button>
-              <button
+              {/* <button
                 type="button"
                 onClick={() => {
                   setEmail('admin@rentcircle.edu')
@@ -196,29 +196,29 @@ export function LoginPage({ adminMode = false }) {
                 className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
               >
                 admin@rentcircle.edu · Admin@12345
-              </button>
+              </button> */}
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-1.5">
               <button
                 type="button"
                 onClick={() => {
-                  setEmail('ananya.sharma@iitb.ac.in')
+                  setEmail('ananya.sharma@kbtcoe.org')
                   setPassword('Student@12345')
                 }}
                 className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
               >
-                Verified Owner: ananya.sharma@iitb.ac.in / Student@12345
+                Verified Owner: ananya.sharma@kbtcoe.org / Student@12345
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  setEmail('arjun.mehta@vjti.ac.in')
+                  setEmail('arjun.mehta@kkwagh.edu.in')
                   setPassword('Student@12345')
                 }}
                 className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
               >
-                Renter: arjun.mehta@vjti.ac.in / Student@12345
+                Renter: arjun.mehta@kkwagh.edu.in / Student@12345
               </button>
             </div>
           )}

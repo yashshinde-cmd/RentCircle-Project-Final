@@ -333,7 +333,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-1.5 text-slate-300 font-medium">
             <MapPin className="w-3.5 h-3.5 text-teal-container" />
-            IIT Bombay · Powai, Mumbai
+            KBTCOE , Nashik
           </div>
         </div>
       </div>

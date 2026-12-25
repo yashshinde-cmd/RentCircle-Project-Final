@@ -128,9 +128,11 @@ export function ExplorePage() {
           className="w-full rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal"
         >
           <option value="">All Campuses</option>
-          <option value="IIT Bombay">IIT Bombay</option>
-          <option value="VJTI Mumbai">VJTI Mumbai</option>
-          <option value="COEP Pune">COEP Pune</option>
+          <option value="KBT">KBT College of Engineering, Nashik</option>
+          <option value="KKWIEER">KKWIEER Nashik</option>
+          <option value="MET BKC">MET BKC Nashik</option>
+          <option value="GES R. H. Sapat">GES R. H. Sapat COE, Nashik</option>
+          <option value="Sandip University">Sandip University Nashik</option>
         </select>
       </div>
 
