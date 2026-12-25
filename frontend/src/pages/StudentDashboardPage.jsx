@@ -238,7 +238,7 @@ export function StudentDashboardPage() {
                 { label: 'Active Rentals', value: stats.active_rentals, color: 'text-teal' },
                 { label: 'Pending Requests', value: stats.pending_requests, color: 'text-amber-600' },
                 { label: 'Completed Rentals', value: stats.completed_rentals, color: 'text-navy' },
-                { label: 'Total Earnings', value: stats.total_earnings, prefix: '$', color: 'text-teal' },
+                { label: 'Total Earnings', value: stats.total_earnings, prefix: '₹', color: 'text-teal' },
               ].map((s, i) => (
                 <motion.div
                   key={s.label}
@@ -513,7 +513,6 @@ export function StudentDashboardPage() {
                 rows={3}
                 value={reviewForm.comment}
                 onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
-                placeholder="Share how the item performed and pickup experience..."
                 className="w-full rounded-xl border-surface-line text-sm"
               />
               <button type="submit" className="w-full py-2.5 rounded-xl bg-teal text-white text-sm font-semibold">Submit Review</button>

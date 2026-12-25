@@ -46,7 +46,7 @@ export function HomePage() {
       api.get('/products/categories'),
       api.get('/products?featured=true&per_page=4'),
       api.get('/products?sort=newest&per_page=4'),
-      api.get('/products?campus=MIT&per_page=3'),
+      api.get('/products?campus=IIT%20Bombay&per_page=3'),
     ])
       .then(([cRes, fRes, rRes, nRes]) => {
         setCategories(cRes.data.categories || [])
@@ -199,10 +199,10 @@ export function HomePage() {
         <div className="flex items-end justify-between mb-5">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl text-navy">Popular Near Your Campus</h2>
-            <p className="text-sm text-ink-muted mt-0.5">Quick walk-up pickups around MIT & Cambridge</p>
+            <p className="text-sm text-ink-muted mt-0.5">Quick walk-up pickups around IIT Bombay & Powai</p>
           </div>
-          <Link to="/explore?campus=MIT" className="text-sm font-semibold text-teal hover:text-navy inline-flex items-center gap-1 transition-colors">
-            Browse MIT Campus <ArrowRight className="w-4 h-4" />
+          <Link to="/explore?campus=IIT%20Bombay" className="text-sm font-semibold text-teal hover:text-navy inline-flex items-center gap-1 transition-colors">
+            Browse IIT Bombay <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

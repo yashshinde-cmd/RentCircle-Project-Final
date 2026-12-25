@@ -27,7 +27,7 @@ export function ExplorePage() {
   const [searchInput, setSearchInput] = useState(params.get('q') || '')
   const category = params.get('category') || 'all'
   const campus = params.get('campus') || ''
-  const maxPrice = params.get('max_price') || '30'
+  const maxPrice = params.get('max_price') || '2000'
   const condition = params.get('condition') || ''
   const minRating = params.get('min_rating') || ''
   const verifiedOnly = params.get('verified_only') === 'true'
@@ -98,7 +98,7 @@ export function ExplorePage() {
       toast('Sign in to save searches.', 'info')
       return
     }
-    const label = [params.get('q'), category !== 'all' ? category : null, campus || null].filter(Boolean).join(' · ') || `Campus rentals ≤ $${maxPrice}/day`
+    const label = [params.get('q'), category !== 'all' ? category : null, campus || null].filter(Boolean).join(' · ') || `Campus rentals ≤ ₹${maxPrice}/day`
     try {
       const res = await api.post('/users/saved-searches', {
         label,
@@ -128,21 +128,22 @@ export function ExplorePage() {
           className="w-full rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal"
         >
           <option value="">All Campuses</option>
-          <option value="MIT">MIT Campus</option>
-          <option value="Harvard">Harvard University</option>
-          <option value="Boston University">Boston University</option>
+          <option value="IIT Bombay">IIT Bombay</option>
+          <option value="VJTI Mumbai">VJTI Mumbai</option>
+          <option value="COEP Pune">COEP Pune</option>
         </select>
       </div>
 
       <div>
         <div className="flex justify-between text-xs font-semibold mb-1.5">
           <span>Max Daily Price:</span>
-          <span className="text-teal tabular-nums">${maxPrice}/day</span>
+          <span className="text-teal tabular-nums">₹{Number(maxPrice).toLocaleString('en-IN')}/day</span>
         </div>
         <input
           type="range"
-          min="2"
-          max="50"
+          min="50"
+          max="2000"
+          step="50"
           value={maxPrice}
           onChange={(e) => updateParam('max_price', e.target.value)}
           className="w-full accent-teal"
@@ -237,7 +238,7 @@ export function ExplorePage() {
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Search by product, category, college, campus, or location..."
+            aria-label="Search by product, category, college, campus, or location"
             className="w-full h-11 pl-11 pr-28 rounded-xl border border-surface-line bg-white text-sm shadow-card focus:border-teal focus:ring-teal"
           />
           <button type="submit" className="absolute right-1.5 top-1.5 h-8 px-4 rounded-lg bg-navy hover:bg-navy-light text-white text-xs font-semibold transition-colors">

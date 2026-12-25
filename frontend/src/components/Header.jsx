@@ -109,8 +109,8 @@ export function Header() {
               setQuery(e.target.value)
               setShowSuggest(true)
             }}
-            placeholder="Search MacBook, DSLR, TI-84, MIT North Quad..."
-            className="w-full h-10 pl-4 pr-12 rounded-xl bg-white text-ink placeholder:text-ink-soft text-sm focus:outline-none focus:ring-2 focus:ring-teal-accent"
+            aria-label="Search rentals"
+            className="w-full h-10 pl-4 pr-12 rounded-xl bg-white text-ink text-sm focus:outline-none focus:ring-2 focus:ring-teal-accent"
           />
           <button
             type="submit"
@@ -333,7 +333,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-1.5 text-slate-300 font-medium">
             <MapPin className="w-3.5 h-3.5 text-teal-container" />
-            MIT Campus · Cambridge, MA
+            IIT Bombay · Powai, Mumbai
           </div>
         </div>
       </div>
@@ -353,7 +353,7 @@ export function Header() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search rentals, campus..."
+                  aria-label="Search rentals"
                   className="flex-1 h-10 px-3 rounded-l-xl bg-white text-ink text-sm focus:outline-none"
                 />
                 <button type="submit" className="h-10 px-4 rounded-r-xl bg-teal-accent text-white">

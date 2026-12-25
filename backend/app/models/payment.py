@@ -22,7 +22,7 @@ class Payment(db.Model):
     deposit_amount = db.Column(db.Numeric(10, 2), nullable=False, default=0.0)
     service_fee = db.Column(db.Numeric(10, 2), nullable=False, default=0.0)
     total_amount = db.Column(db.Numeric(10, 2), nullable=False)
-    currency = db.Column(db.String(10), nullable=False, default="USD")
+    currency = db.Column(db.String(10), nullable=False, default="INR")
 
     # created | succeeded | failed | refunded
     status = db.Column(db.String(25), nullable=False, default="created", index=True)

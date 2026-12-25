@@ -52,7 +52,7 @@ def autocomplete():
     )
     cats = Category.query.filter(Category.name.ilike(like), Category.is_active.is_(True)).limit(3).all()
     suggestions = [
-        {"type": "product", "id": p.id, "label": p.title, "sub": f"${float(p.daily_price):.0f}/day · {p.campus_location}"}
+        {"type": "product", "id": p.id, "label": p.title, "sub": f"₹{float(p.daily_price):.0f}/day · {p.campus_location}"}
         for p in products
     ] + [
         {"type": "category", "slug": c.slug, "label": c.name, "sub": "Category"}

@@ -459,7 +459,6 @@ export function ProductDetailsPage() {
                   rows={3}
                   value={reportForm.description}
                   onChange={(e) => setReportForm({ ...reportForm, description: e.target.value })}
-                  placeholder="Describe the issue clearly for our campus moderation team..."
                   className="w-full rounded-xl border-surface-line text-sm"
                 />
               </div>

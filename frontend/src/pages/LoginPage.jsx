@@ -80,7 +80,6 @@ export function LoginPage({ adminMode = false }) {
                   type={adminMode ? 'text' : 'email'}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder={adminMode ? 'YS or admin@rentcircle.edu' : 'maya.lin@mit.edu'}
                   className="w-full pl-10 rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal"
                 />
               </div>
@@ -95,7 +94,6 @@ export function LoginPage({ adminMode = false }) {
                   type={showPw ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
                   className="w-full pl-10 pr-10 rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal"
                 />
                 <button
@@ -154,7 +152,6 @@ export function LoginPage({ adminMode = false }) {
                   type="email"
                   value={resetEmail}
                   onChange={(e) => setResetEmail(e.target.value)}
-                  placeholder="Enter your college email"
                   className="w-full rounded-xl border-surface-line text-sm"
                 />
                 <button type="submit" className="w-full py-2.5 rounded-xl bg-teal text-white text-sm font-semibold">
@@ -206,22 +203,22 @@ export function LoginPage({ adminMode = false }) {
               <button
                 type="button"
                 onClick={() => {
-                  setEmail('maya.lin@mit.edu')
+                  setEmail('ananya.sharma@iitb.ac.in')
                   setPassword('Student@12345')
                 }}
                 className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
               >
-                Verified Owner: maya.lin@mit.edu / Student@12345
+                Verified Owner: ananya.sharma@iitb.ac.in / Student@12345
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  setEmail('alex.rivera@harvard.edu')
+                  setEmail('arjun.mehta@vjti.ac.in')
                   setPassword('Student@12345')
                 }}
                 className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
               >
-                Renter: alex.rivera@harvard.edu / Student@12345
+                Renter: arjun.mehta@vjti.ac.in / Student@12345
               </button>
             </div>
           )}

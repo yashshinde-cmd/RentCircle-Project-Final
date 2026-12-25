@@ -96,7 +96,9 @@ export const api = {
 
 export function formatMoney(n) {
   const val = Number(n || 0)
-  return Number.isInteger(val) ? `$${val}` : `$${val.toFixed(2)}`
+  return Number.isInteger(val)
+    ? `₹${val.toLocaleString('en-IN')}`
+    : `₹${val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 export function timeAgo(iso) {
   if (!iso) return ''

@@ -31,7 +31,7 @@ def create_payment_order(booking: Booking, user: User, payment_method: str = "up
         deposit_amount=booking.security_deposit,
         service_fee=booking.service_fee,
         total_amount=booking.total_amount,
-        currency="USD",
+        currency="INR",
         status="created",
         is_simulated=(provider == "demo_hmac"),
     )
@@ -124,7 +124,7 @@ def verify_and_capture_payment(
     create_notification(
         user_id=booking.renter_id,
         title="Payment Confirmed",
-        message=f"Payment of ${amount_str} verified for booking {booking.booking_code}.",
+        message=f"Payment of ₹{amount_str} verified for booking {booking.booking_code}.",
         category="payment",
         link=f"/confirmation/{booking.booking_code}",
     )
@@ -169,7 +169,7 @@ def process_refund(payment: Payment, admin_user: User, amount: Decimal | None, r
         create_notification(
             user_id=booking.renter_id,
             title="Refund Processed",
-            message=f"A refund of ${refund_amount:.2f} was issued for booking {booking.booking_code}.",
+            message=f"A refund of ₹{refund_amount:.2f} was issued for booking {booking.booking_code}.",
             category="payment",
             link="/dashboard",
         )
@@ -179,7 +179,7 @@ def process_refund(payment: Payment, admin_user: User, amount: Decimal | None, r
         target_type="payment",
         target_id=payment.id,
         target_label=payment.transaction_id or payment.gateway_order_id,
-        details=f"${refund_amount:.2f} - {reason}",
+        details=f"₹{refund_amount:.2f} - {reason}",
     )
     db.session.commit()
     return ref

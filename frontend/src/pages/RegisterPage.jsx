@@ -15,7 +15,7 @@ export function RegisterPage() {
     full_name: '',
     email: '',
     phone: '',
-    college_name: 'MIT Campus',
+    college_name: 'IIT Bombay',
     student_id: '',
     password: '',
     confirmPassword: '',
@@ -82,23 +82,23 @@ export function RegisterPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold mb-1">Full Name</label>
-              <input required value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} placeholder="Jordan Lee" className="w-full rounded-xl border-surface-line text-sm" />
+              <input required value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">College Email</label>
-              <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="jordan@mit.edu" className="w-full rounded-xl border-surface-line text-sm" />
+              <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Mobile Number</label>
-              <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+1 617-555-0192" className="w-full rounded-xl border-surface-line text-sm" />
+              <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">College Name</label>
-              <input required value={form.college_name} onChange={(e) => setForm({ ...form, college_name: e.target.value })} placeholder="MIT Campus" className="w-full rounded-xl border-surface-line text-sm" />
+              <input required value={form.college_name} onChange={(e) => setForm({ ...form, college_name: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Student ID</label>
-              <input value={form.student_id} onChange={(e) => setForm({ ...form, student_id: e.target.value })} placeholder="MIT-904321" className="w-full rounded-xl border-surface-line text-sm font-mono" />
+              <input value={form.student_id} onChange={(e) => setForm({ ...form, student_id: e.target.value })} className="w-full rounded-xl border-surface-line text-sm font-mono" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Primary Use</label>

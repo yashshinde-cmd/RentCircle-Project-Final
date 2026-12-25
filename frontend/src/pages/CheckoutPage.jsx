@@ -150,11 +150,11 @@ export function CheckoutPage() {
               </div>
               <div>
                 <label className="block text-xs font-semibold mb-1">Mobile Number</label>
-                <input type="tel" value={renterPhone} onChange={(e) => setRenterPhone(e.target.value)} placeholder="+1 617-555-0142" className="w-full rounded-xl border-surface-line text-sm" />
+                <input type="tel" value={renterPhone} onChange={(e) => setRenterPhone(e.target.value)} className="w-full rounded-xl border-surface-line text-sm" />
               </div>
               <div>
                 <label className="block text-xs font-semibold mb-1">Pickup Notes (Optional)</label>
-                <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g., After 2 PM lecture" className="w-full rounded-xl border-surface-line text-sm" />
+                <input value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full rounded-xl border-surface-line text-sm" />
               </div>
             </div>
           </div>

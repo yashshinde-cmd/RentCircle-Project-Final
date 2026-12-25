@@ -137,7 +137,7 @@ export function MessagesPage() {
                 <input
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Write a message..."
+                  aria-label="Write a message"
                   className="flex-1 rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal"
                 />
                 <button type="submit" className="px-4 py-2 rounded-xl bg-teal-accent hover:bg-teal text-white font-semibold text-sm inline-flex items-center gap-1.5">

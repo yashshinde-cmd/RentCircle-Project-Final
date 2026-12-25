@@ -216,7 +216,7 @@ export function AdminPortalPage() {
                 { label: 'Pending Approvals', value: stats.pending_approvals, color: 'text-amber-600' },
                 { label: 'Active Rentals', value: stats.active_rentals, color: 'text-teal' },
                 { label: 'Completed Rentals', value: stats.completed_rentals, color: 'text-navy' },
-                { label: 'Total Transactions', value: stats.total_transactions, prefix: '$', color: 'text-teal' },
+                { label: 'Total Transactions', value: stats.total_transactions, prefix: '₹', color: 'text-teal' },
               ].map((s, i) => (
                 <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className="bg-white rounded-2xl border border-surface-line shadow-card p-5">
                   <div className="text-xs font-medium text-ink-muted">{s.label}</div>
@@ -378,7 +378,7 @@ export function AdminPortalPage() {
         {tab === 'categories' && (
           <div className="bg-white rounded-2xl border border-surface-line shadow-card p-6 space-y-4">
             <form onSubmit={addCategory} className="flex gap-2 max-w-md">
-              <input value={newCat} onChange={(e) => setNewCat(e.target.value)} placeholder="New category name..." className="flex-1 rounded-xl border-surface-line text-sm" />
+              <input value={newCat} onChange={(e) => setNewCat(e.target.value)} aria-label="New category name" className="flex-1 rounded-xl border-surface-line text-sm" />
               <button type="submit" className="px-4 py-2 rounded-xl bg-teal text-white text-sm font-semibold">Add</button>
             </form>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

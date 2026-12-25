@@ -24,9 +24,9 @@ export function AddProductPage() {
     condition: 'Like New',
     daily_price: '',
     weekly_price: '',
-    security_deposit: '30',
-    college_name: user?.college_name || 'MIT Campus',
-    campus_location: user?.campus_location || 'North Quad · MIT Campus',
+    security_deposit: '500',
+    college_name: user?.college_name || 'IIT Bombay',
+    campus_location: user?.campus_location || 'Hostel 4 · IIT Bombay',
     pickup_instructions: '',
     available_from: '',
     available_to: '',
@@ -123,7 +123,7 @@ export function AddProductPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
             <label className="block text-xs font-semibold mb-1">Product Title</label>
-            <input required minLength={3} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g., Canon EOS R50 Kit" className="w-full rounded-xl border-surface-line text-sm" />
+            <input required minLength={3} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
           </div>
           <div>
             <label className="block text-xs font-semibold mb-1">Category</label>
@@ -144,18 +144,18 @@ export function AddProductPage() {
           </div>
           <div className="sm:col-span-2">
             <label className="block text-xs font-semibold mb-1">Description</label>
-            <textarea required minLength={10} rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Describe specs, included accessories, battery health, etc." className="w-full rounded-xl border-surface-line text-sm" />
+            <textarea required minLength={10} rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1">Daily Rental Price ($)</label>
-            <input required type="number" step="0.5" min="0.5" value={form.daily_price} onChange={(e) => setForm({ ...form, daily_price: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
+            <label className="block text-xs font-semibold mb-1">Daily Rental Price (₹)</label>
+            <input required type="number" step="1" min="1" value={form.daily_price} onChange={(e) => setForm({ ...form, daily_price: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1">Weekly Price ($, Optional)</label>
-            <input type="number" step="0.5" min="0" value={form.weekly_price} onChange={(e) => setForm({ ...form, weekly_price: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
+            <label className="block text-xs font-semibold mb-1">Weekly Price (₹, Optional)</label>
+            <input type="number" step="1" min="0" value={form.weekly_price} onChange={(e) => setForm({ ...form, weekly_price: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1">Security Deposit ($)</label>
+            <label className="block text-xs font-semibold mb-1">Security Deposit (₹)</label>
             <input required type="number" step="1" min="0" value={form.security_deposit} onChange={(e) => setForm({ ...form, security_deposit: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
           </div>
           <div>
@@ -168,7 +168,7 @@ export function AddProductPage() {
           </div>
           <div className="sm:col-span-2">
             <label className="block text-xs font-semibold mb-1">Pickup Instructions</label>
-            <input value={form.pickup_instructions} onChange={(e) => setForm({ ...form, pickup_instructions: e.target.value })} placeholder="e.g., Lobby desk between 10 AM and 6 PM" className="w-full rounded-xl border-surface-line text-sm" />
+            <input value={form.pickup_instructions} onChange={(e) => setForm({ ...form, pickup_instructions: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
           </div>
           <div>
             <label className="block text-xs font-semibold mb-1">Available From (Optional)</label>
