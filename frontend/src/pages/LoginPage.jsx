@@ -80,7 +80,7 @@ export function LoginPage({ adminMode = false }) {
                   type={adminMode ? 'text' : 'email'}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal"
+                  className="w-full pl-10 rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal" placeholder='Enter College Email'
                 />
               </div>
             </div>
@@ -94,7 +94,7 @@ export function LoginPage({ adminMode = false }) {
                   type={showPw ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-10 rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal"
+                  className="w-full pl-10 pr-10 rounded-xl border-surface-line text-sm focus:border-teal focus:ring-teal" placeholder='Enter Password'
                 />
                 <button
                   type="button"
@@ -173,7 +173,7 @@ export function LoginPage({ adminMode = false }) {
         )}
 
         {/* Quick-fill demo credentials */}
-        <div className="mt-6 pt-5 border-t border-surface-line text-xs text-ink-muted space-y-2">
+        {/* <div className="mt-6 pt-5 border-t border-surface-line text-xs text-ink-muted space-y-2">
           <div className="font-semibold text-ink">Demo Accounts (click to autofill):</div>
           {adminMode ? (
             <div className="grid grid-cols-1 gap-1.5">
@@ -187,7 +187,7 @@ export function LoginPage({ adminMode = false }) {
               >
                 Username: YS · Password: YS28
               </button>
-              {/* <button
+              <button
                 type="button"
                 onClick={() => {
                   setEmail('admin@rentcircle.edu')
@@ -196,7 +196,7 @@ export function LoginPage({ adminMode = false }) {
                 className="w-full text-left px-3 py-2 rounded-xl bg-surface-low hover:bg-teal-soft/50 transition-colors font-mono text-[11px]"
               >
                 admin@rentcircle.edu · Admin@12345
-              </button> */}
+              </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-1.5">
@@ -222,7 +222,7 @@ export function LoginPage({ adminMode = false }) {
               </button>
             </div>
           )}
-        </div>
+        </div> */}
 
         {!adminMode && (
           <p className="mt-5 text-center text-xs text-ink-muted">

@@ -117,7 +117,7 @@ export function HomePage() {
           >
             <div className="rounded-3xl overflow-hidden shadow-card-hover border border-surface-line bg-white animate-rc-float">
               <img
-                src="/images/hero-collage.png"
+                src="/images/Home_Page _Logo.png"
                 alt="Students sharing laptops, cameras, and campus gear"
                 className="w-full h-[300px] sm:h-[380px] object-cover"
               />

@@ -82,23 +82,23 @@ export function RegisterPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold mb-1">Full Name</label>
-              <input required value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
+              <input required value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" placeholder='Enter  Full Name'/>
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">College Email</label>
-              <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
+              <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" placeholder='Enter  College Email'/>
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Mobile Number</label>
-              <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
+              <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" placeholder='Enter  Mobile No'/>
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">College Name</label>
-              <input required value={form.college_name} onChange={(e) => setForm({ ...form, college_name: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
+              <input required value={form.college_name} onChange={(e) => setForm({ ...form, college_name: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" placeholder='Enter College Name' />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Student ID</label>
-              <input value={form.student_id} onChange={(e) => setForm({ ...form, student_id: e.target.value })} className="w-full rounded-xl border-surface-line text-sm font-mono" />
+              <input value={form.student_id} onChange={(e) => setForm({ ...form, student_id: e.target.value })} className="w-full rounded-xl border-surface-line text-sm font-mono"  placeholder='Enter Student ID'/>
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Primary Use</label>
@@ -110,7 +110,7 @@ export function RegisterPage() {
             <div>
               <label className="block text-xs font-semibold mb-1">Password</label>
               <div className="relative">
-                <input required minLength={8} type={showPw ? 'text' : 'password'} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="w-full pr-9 rounded-xl border-surface-line text-sm" />
+                <input required minLength={8} type={showPw ? 'text' : 'password'} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="w-full pr-9 rounded-xl border-surface-line text-sm" placeholder='Enter Password'/>
                 <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-soft">
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -126,7 +126,7 @@ export function RegisterPage() {
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Confirm Password</label>
-              <input required type={showPw ? 'text' : 'password'} value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" />
+              <input required type={showPw ? 'text' : 'password'} value={form.confirmPassword} onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })} className="w-full rounded-xl border-surface-line text-sm" placeholder='Enter Confirm Password' />
               {form.confirmPassword && form.confirmPassword === form.password && (
                 <div className="text-[10px] text-emerald-700 mt-0.5 inline-flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" /> Passwords match
